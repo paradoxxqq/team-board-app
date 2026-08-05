@@ -1,0 +1,168 @@
+:root {
+  color-scheme: dark;
+  --bg: #07111f;
+  --panel: #101c2f;
+  --panel-2: #14253b;
+  --text: #f4f7fb;
+  --muted: #8ea2ba;
+  --accent: #3b82f6;
+  --accent-2: #10b981;
+  --danger: #ef4444;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: linear-gradient(135deg, var(--bg), #14253b);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.auth-card, .workspace-card, .room-card {
+  background: rgba(16, 28, 47, 0.95);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 80px auto;
+  padding: 24px;
+}
+
+.auth-card h1, .workspace-card h2 {
+  margin-top: 0;
+}
+
+.auth-card input, .auth-card button, .workspace-card input, .workspace-card button, .task-form input, .task-form select, .task-form button, .message-form input, .message-form button {
+  width: 100%;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 14px;
+}
+
+.auth-card input, .workspace-card input, .task-form input, .message-form input {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.auth-card button, .workspace-card button, .task-form button, .message-form button {
+  cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: white;
+  border: none;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.room-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.room-pill {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.room-pill.active {
+  background: var(--accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+}
+
+.workspace-card {
+  padding: 18px;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.column {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 12px;
+  min-height: 280px;
+}
+
+.column h3 {
+  margin-top: 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.task-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.task-card select {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.chat-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.messages {
+  min-height: 320px;
+  max-height: 420px;
+  overflow: auto;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.message {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+}
+
+.small { color: var(--muted); font-size: 12px; }
+
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: 1fr; }
+  .board { grid-template-columns: 1fr; }
+}
